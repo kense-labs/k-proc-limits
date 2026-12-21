@@ -2,6 +2,11 @@
 
 All notable changes to `k-proc-limits` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `default_limits`, `validate_limits`, `validate_cmd`, `merge_limits`, `check_usage`, and `is_limit_exceeded` to complete the `proc_limits` API.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

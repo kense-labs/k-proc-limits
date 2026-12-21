@@ -3,8 +3,14 @@
 建议导入名为 `proc_limits`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-apply_limits(input, options) -> Result
-limits_diagnostic(error) -> Diagnostic
+default_limits() -> Limits
+validate_limits(limits: Limits) -> bool
+validate_cmd(cmd: const u8[:]) -> bool
+merge_limits(a: Limits, b: Limits) -> Limits
+check_usage(limits: Limits, elapsed_ms: i64, stdout_bytes: i64, stderr_bytes: i64) -> i64
+is_limit_exceeded(rc: i64) -> bool
+apply_limits(cmd: const u8[:], limits: Limits, out: Snapshot&) -> i64
+limits_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
