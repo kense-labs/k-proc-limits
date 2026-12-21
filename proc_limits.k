@@ -3,9 +3,9 @@ import std;
 import os;
 struct Limits { wall_ms: i64, stdout_bytes: i64, stderr_bytes: i64, total_bytes: i64 }
 struct Snapshot { status: i32 = -1, elapsed_ns: i64 = 0, stdout_bytes: i64 = 0, stderr_bytes: i64 = 0, handle: i64 = 0, closed: bool = false }
-fn limits_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid request"; } if rc == 2 { return "wall time"; } if rc == 3 { return "stdout limit"; } if rc == 4 { return "stderr limit"; } if rc == 5 { return "total limit"; } return "process I/O"; }
+inline fn limits_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid request"; } if rc == 2 { return "wall time"; } if rc == 3 { return "stdout limit"; } if rc == 4 { return "stderr limit"; } if rc == 5 { return "total limit"; } return "process I/O"; }
 // Supervise a direct child. Output counts include the first offending chunk and exclude unread data.
-fn apply_limits(cmd: const u8[:], limits: Limits, out: Snapshot&) -> i64 {
+inline fn apply_limits(cmd: const u8[:], limits: Limits, out: Snapshot&) -> i64 {
     if limits.wall_ms <= 0 || limits.stdout_bytes < 0 || limits.stderr_bytes < 0 || limits.total_bytes < 0 { return 1; }
     if cmd.len < 3 || cmd[0] == 0 || cmd[cmd.len - 1] != 0 || cmd[cmd.len - 2] != 0 { return 1; }
     for j in 1..cmd.len - 1 { if cmd[j] == 0 && cmd[j - 1] == 0 { return 1; } }
